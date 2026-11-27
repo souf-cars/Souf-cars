@@ -216,19 +216,25 @@ main{background:transparent}
 
 <section id="me" class="screen">
   <div id="login">
-    <div class="inst-w" style="margin-bottom:12px"><button class="btn alt instb" type="button" style="width:100%">📲 ثبّت التطبيق</button></div>
-    <h2 id="lg-t">تسجيل الدخول</h2>
-    <p class="lead" id="lg-p">ادخل بحسابك باش تزيد سياراتك وتتابعها.</p>
+    <div id="lg-start">
+      <p class="lead" style="text-align:center;margin-top:24px">راك جديد؟ يمكنك إنشاء حساب أولاً من هنا 👇</p>
+      <button class="btn grn" id="st-up" type="button">إنشاء حساب</button>
+      <p class="lead" style="text-align:center;margin-top:28px">إذا عندك حساب من قبل اضغط على تسجيل الدخول 👇</p>
+      <button class="btn" id="st-in" type="button">تسجيل الدخول</button>
+      <div class="inst-w" style="margin-top:28px"><button class="btn alt instb" type="button" style="width:100%">📲 ثبّت التطبيق</button></div>
+    </div>
+    <h2 id="lg-t">إنشاء حساب جديد</h2>
+    <p class="lead" id="lg-p"></p>
     <div id="lg-note" class="note" role="status" aria-live="polite" style="display:none"><div id="lg-note-t"></div><button class="btn alt" id="lg-note-x" type="button">فهمت</button></div>
-    <div id="lg-ph" style="display:none"><label for="ph">رقم الهاتف</label><input id="ph" type="tel" inputmode="tel" placeholder="0550123456" autocomplete="tel"></div>
+    <div id="lg-form"><div id="lg-ph" style="display:none"><label for="ph">رقم الهاتف</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel"></div>
     <label for="em" id="em-l">البريد الإلكتروني أو رقم الهاتف</label><input id="em" type="text" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@email.com" autocomplete="username">
     <label for="pw">كلمة السر</label><input id="pw" type="password">
-    <button class="btn" id="in">دخول</button>
+    <button class="btn" id="in">تسجيل الدخول</button>
     <button class="btn alt link" id="forgot">نسيت كلمة السر؟</button>
     <p class="meta" id="lg-nohave" style="text-align:center;margin:16px 0 0">إذا معندكش حساب يمكنك إنشاء حساب من هنا 👇</p>
     <button class="btn grn" id="lg-up" type="button" style="margin-top:8px">إنشاء حساب جديد</button>
     <p class="meta" id="lg-sw" style="text-align:center;margin:16px 0 0"></p>
-    <p class="meta" id="lg-terms" style="margin-top:12px;display:none">بالتسجيل توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a>.</p>
+    <p class="meta" id="lg-terms" style="margin-top:12px;display:none">بالتسجيل توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a>.</p></div>
   </div>
   <div id="rec" style="display:none"><h2>كلمة سر جديدة</h2><label for="np">كلمة السر الجديدة</label><input id="np" type="password" autocomplete="new-password"><label for="np2">أعد كتابة كلمة السر</label><input id="np2" type="password" autocomplete="new-password"><button class="btn" id="npb">حفظ</button><button class="btn alt link" id="npc" type="button">إلغاء</button></div>
   <div id="mycars" style="display:none">
@@ -258,6 +264,7 @@ main{background:transparent}
 var $=function(i){return document.getElementById(i)};
 var SB_URL="https://rujvziyjjfdjnhbuqhsr.supabase.co",SB_KEY="sb_publishable_iu1a48nxWBGmg4-Yc4LeIw_lek8Lu3s";
 var sb=supabase.createClient(SB_URL,SB_KEY),BK="car-images",GM={manual:"يدوية",automatic:"أوتوماتيكية"};
+var firstHash=location.hash,firstQuery=location.search;
 var recov=false,cars=[],mine=[],files=[],user=null,tab="all",brand="الكل",mdl="الكل",cityF="الكل",MD={};
 
 /* ---------- بيانات ثابتة ---------- */
@@ -295,9 +302,10 @@ function go(s){if(s!="me")afterLogin=null;document.body.classList.toggle("is-hom
 function note(kind,html){var n=$("lg-note");n.className="note "+kind;$("lg-note-t").innerHTML=html;n.style.display="block";n.scrollIntoView({behavior:"smooth",block:"center"})}
 function hideNote(){$("lg-note").style.display="none"}
 var lgMode="in",afterLogin=null,fgT=null;
-function setMode(m){lgMode=m;var up=m=="up";hideNote();
- $("lg-t").textContent=up?"إنشاء حساب جديد":"تسجيل الدخول";
- $("lg-p").textContent=up?"اكتب رقم هاتفك وكلمة سر (6 أحرف على الأقل). الإيميل اختياري.":"ادخل بحسابك باش تزيد سياراتك وتتابعها.";
+function setMode(m){lgMode=m;var up=m=="up",st=m=="start";hideNote();
+ $("lg-start").style.display=st?"block":"none";$("lg-form").style.display=st?"none":"block";$("lg-form").style.marginTop=up?"":"24px";
+ $("lg-t").style.display=$("lg-p").style.display=up?"":"none";
+ $("lg-p").textContent="اكتب رقم هاتفك وكلمة سر (6 أحرف على الأقل). الإيميل اختياري.";
  $("in").style.display=up?"none":"";
  $("lg-up").textContent=up?"إنشاء الحساب":"إنشاء حساب جديد";
  $("lg-nohave").style.display=up?"none":"";
@@ -309,7 +317,7 @@ function setMode(m){lgMode=m;var up=m=="up";hideNote();
  $("forgot").style.display=up?"none":"";
  $("lg-ph").style.display=up?"block":"none";
  $("pw").setAttribute("autocomplete",up?"new-password":"current-password")}
-function needLogin(){afterLogin="add";setMode("in");$("lg-p").textContent="ادخل بحسابك باش تزيد سيارتك.";go("me")}
+function needLogin(){afterLogin="add";setMode("start");go("me")}
 function signedUrls(paths){return paths.length?sb.storage.from(BK).createSignedUrls(paths,3600).then(function(s){var u={};(s.data||[]).forEach(function(x){if(x.signedUrl)u[x.path]=x.signedUrl});return u}):Promise.resolve({})}
 
 /* ---------- عرض السيارات ---------- */
@@ -587,14 +595,16 @@ $("adm").onclick=async function(e){
   if(r.error){toast(msg(r.error));b.disabled=false;return}
   toast(b.dataset.s=="approved"?"تم القبول":"تم الرفض");loadAdmin();loadCars();loadMine();return}
  var im=e.target.closest("img");if(im)window.open(im.dataset.u,"_blank")};
-document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){if(b.dataset.go=="add"&&!user){needLogin();return}if(b.dataset.go=="browse"){browseOpen(false);return}go(b.dataset.go)}});
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){if(b.dataset.go=="add"&&!user){needLogin();return}if(b.dataset.go=="me"&&!user)setMode("start");if(b.dataset.go=="browse"){browseOpen(false);return}go(b.dataset.go)}});
 $("h-browse").onclick=function(){browseOpen(true)};
 $("b-home").onclick=function(){go("home")};
 $("h-add").onclick=function(){if(!user){needLogin();return}go("add")};
-$("h-acc").onclick=function(){go("me")};
+$("h-acc").onclick=function(){if(!user)setMode("start");go("me")};
+$("st-up").onclick=function(){setMode("up");scrollTo(0,0)};
+$("st-in").onclick=function(){setMode("in");scrollTo(0,0)};
 $("in").onclick=function(){auth("in")};
 $("lg-up").onclick=function(){if(lgMode=="up")auth("up");else setMode("up")};
-$("out").onclick=async function(){await sb.auth.signOut();user=null;refresh()};
+$("out").onclick=async function(){await sb.auth.signOut();user=null;setMode("start");refresh()};
 $("send").onclick=async function(){
  if(!user){needLogin();return}
  var br=$("f-brand").value,md=$("f-model").value;
@@ -648,7 +658,9 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0)addEventLi
 
 /* ---------- تشغيل ---------- */
 $("list").innerHTML='<p class="lead">جاري التحميل...</p>';
-setMode("in");fillBrands();refresh();loadCars();
+setMode("start");fillBrands();loadCars();
+/* الزائر غير المسجل يشوف واجهة الحساب أولاً (إلا إذا فتح رابط سيارة ولا رابط من الإيميل) */
+refresh().then(function(){if(!user&&!recov&&!firstHash&&!/[?&]code=/.test(firstQuery))go("me")});
 </script>
 <style>
 #ihow{display:none;position:fixed;inset:0;z-index:1000;background:rgba(18,48,74,.55);align-items:flex-end;justify-content:center}
